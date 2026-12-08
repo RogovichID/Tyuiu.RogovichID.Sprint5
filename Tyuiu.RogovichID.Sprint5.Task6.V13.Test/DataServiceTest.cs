@@ -16,11 +16,11 @@ namespace Tyuiu.RogovichID.Sprint5.Task6.V13.Test
 
             try
             {
-                File.WriteAllText(path, "abccdeccf");
+                File.WriteAllText(path, "абссдсссс");
 
                 int result = ds.LoadFromDataFile(path);
 
-                Assert.AreEqual(2, result);
+                Assert.AreEqual(3, result);
             }
             finally
             {

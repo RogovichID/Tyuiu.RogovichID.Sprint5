@@ -1,4 +1,6 @@
-﻿using Tyuiu.RogovichID.Sprint5.Task5.V22.Lib;
+﻿using System;
+using System.IO;
+using Tyuiu.RogovichID.Sprint5.Task5.V22.Lib;
 
 namespace Tyuiu.RogovichID.Sprint5.Task5.V22
 {
@@ -25,7 +27,7 @@ namespace Tyuiu.RogovichID.Sprint5.Task5.V22
             Console.WriteLine("* ИСХОДНЫЕ ДАННЫЕ:                                                       *");
             Console.WriteLine("***************************************************************************");
 
-            string path = System.IO.Path.Combine(
+            string path = Path.Combine(
                 @"C:\DataSprint5",
                 "InPutDataFileTask5V22.txt"
             );
@@ -39,6 +41,8 @@ namespace Tyuiu.RogovichID.Sprint5.Task5.V22
             double result = ds.LoadFromDataFile(path);
 
             Console.WriteLine("Минимальное число, делящееся на 4 = " + result);
+
+            Console.WriteLine("***************************************************************************");
 
             Console.ReadKey();
         }

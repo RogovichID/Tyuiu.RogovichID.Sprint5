@@ -14,13 +14,18 @@ namespace Tyuiu.RogovichID.Sprint5.Task5.V22.Test
 
             string path = Path.GetTempFileName();
 
-            File.WriteAllText(path, "12 8 15 20 4 16 7");
+            try
+            {
+                File.WriteAllText(path, "12 8 15 20 4 16 7");
 
-            double result = ds.LoadFromDataFile(path);
+                double result = ds.LoadFromDataFile(path);
 
-            Assert.AreEqual(4.0, result);
-
-            File.Delete(path);
+                Assert.AreEqual(4.0, result);
+            }
+            finally
+            {
+                File.Delete(path);
+            }
         }
     }
 }

@@ -12,14 +12,19 @@ namespace Tyuiu.RogovichID.Sprint5.Task7.V24.Test
         [TestMethod]
         public void ValidLoadDataAndSave()
         {
-            string path = Path.GetTempFileName();
+            string path = Path.Combine(
+                Path.GetTempPath(),
+                "InputTest.txt"
+            );
 
             File.WriteAllText(path, "Привет мир Hello 123");
 
             string result = ds.LoadDataAndSave(path);
 
-            Assert.IsTrue(File.Exists(result));
-            Assert.AreEqual("слово слово Hello 123", File.ReadAllText(result));
+            Assert.AreEqual(
+                "слово слово Hello 123",
+                File.ReadAllText(result)
+            );
 
             File.Delete(path);
             File.Delete(result);

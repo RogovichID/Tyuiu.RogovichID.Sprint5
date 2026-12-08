@@ -1,9 +1,8 @@
 ﻿using tyuiu.cources.programming.interfaces.Sprint5;
-using System;
 using System.IO;
 using System.Text.RegularExpressions;
 
-namespace Tyuiu.RogovichID.Sprint5.Task7.V24
+namespace Tyuiu.RogovichID.Sprint5.Task7.V24.Lib
 {
     public class DataService : ISprint5Task7V24
     {
@@ -11,16 +10,16 @@ namespace Tyuiu.RogovichID.Sprint5.Task7.V24
         {
             string text = File.ReadAllText(path);
 
-            text = Regex.Replace(text, @"\b[А-Яа-яЁё]+\b", "слово");
+            text = Regex.Replace(text, @"[А-Яа-яЁё]+", "слово");
 
-            string outPath = Path.Combine(
-                Path.GetTempPath(),
+            string resultPath = Path.Combine(
+                Path.GetDirectoryName(path),
                 "OutPutDataFileTask7V24.txt"
             );
 
-            File.WriteAllText(outPath, text);
+            File.WriteAllText(resultPath, text);
 
-            return outPath;
+            return resultPath;
         }
     }
 }

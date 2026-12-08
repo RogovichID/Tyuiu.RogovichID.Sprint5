@@ -16,8 +16,7 @@ namespace Tyuiu.RogovichID.Sprint5.Task6.V13.Test
 
             try
             {
-                File.WriteAllText(path, "абссдсссс");
-
+                File.WriteAllText(path, "сс cc cс");
                 int result = ds.LoadFromDataFile(path);
 
                 Assert.AreEqual(3, result);

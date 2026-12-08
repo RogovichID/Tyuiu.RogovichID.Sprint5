@@ -14,7 +14,13 @@ namespace Tyuiu.RogovichID.Sprint5.Task6.V13.Lib
 
             for (int i = 0; i < text.Length - 1; i++)
             {
-                if (text[i] == '\u0441' && text[i + 1] == '\u0441')
+                char first = char.ToLower(text[i]);
+                char second = char.ToLower(text[i + 1]);
+
+                bool firstC = first == 'c' || first == '\u0441';
+                bool secondC = second == 'c' || second == '\u0441';
+
+                if (firstC && secondC)
                 {
                     count++;
                 }

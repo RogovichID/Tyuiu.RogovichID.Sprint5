@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Globalization;
 using Tyuiu.RogovichID.Sprint5.Task1.V24.Lib;
 
@@ -21,9 +20,9 @@ namespace Tyuiu.RogovichID.Sprint5.Task1.V24
             Console.WriteLine("* Выполнил: Рогович И.Д. | ИБКС6-26-1                                    *");
             Console.WriteLine("***************************************************************************");
             Console.WriteLine("* УСЛОВИЕ:                                                                *");
-            Console.WriteLine("* Дана функция F(x). Протабулировать ее на диапазоне [-5; 5] с шагом 1.   *");
+            Console.WriteLine("* Протабулировать функцию на диапазоне [-5; 5] с шагом 1.                 *");
             Console.WriteLine("* При делении на ноль вернуть значение 0. Записать результат в файл.     *");
-            Console.WriteLine("* Значения округлить до двух знаков после запятой.                       *");
+            Console.WriteLine("* Округлить значения до двух знаков после запятой.                       *");
             Console.WriteLine("***************************************************************************");
             Console.WriteLine("* ИСХОДНЫЕ ДАННЫЕ:                                                        *");
             Console.WriteLine("***************************************************************************");
@@ -34,40 +33,22 @@ namespace Tyuiu.RogovichID.Sprint5.Task1.V24
             Console.WriteLine("Начало диапазона: " + startValue);
             Console.WriteLine("Конец диапазона: " + stopValue);
             Console.WriteLine("Шаг: 1");
-            Console.WriteLine("F(x) = 3*cos(x)/(4*x-0.5) + sin(x) - 5*x - 2");
 
             Console.WriteLine("***************************************************************************");
             Console.WriteLine("* РЕЗУЛЬТАТ:                                                              *");
             Console.WriteLine("***************************************************************************");
 
-            Console.WriteLine("|    X    |    F(X)    |");
-            Console.WriteLine("-------------------------");
-
-            for (int x = startValue; x <= stopValue; x++)
-            {
-                double denominator = 4 * x - 0.5;
-                double result;
-
-                if (denominator == 0)
-                {
-                    result = 0;
-                }
-                else
-                {
-                    result = (3 * Math.Cos(x) / denominator)
-                             + Math.Sin(x) - 5 * x - 2;
-                }
-
-                Console.WriteLine("| {0,5}   | {1,9} |",
-                    x,
-                    result.ToString("F2", CultureInfo.InvariantCulture));
-            }
-
             string path = ds.SaveToFileTextData(startValue, stopValue);
 
-            Console.WriteLine("-------------------------");
-            Console.WriteLine("Данные успешно записаны в файл:");
-            Console.WriteLine(path);
+            string[] lines = System.IO.File.ReadAllLines(path);
+
+            for (int i = 0; i < lines.Length; i++)
+            {
+                Console.WriteLine("F(" + (startValue + i) + ") = " + lines[i]);
+            }
+
+            Console.WriteLine("***************************************************************************");
+            Console.WriteLine("Файл сохранен: " + path);
 
             Console.ReadKey();
         }

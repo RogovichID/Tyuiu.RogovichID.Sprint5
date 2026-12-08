@@ -1,9 +1,7 @@
-﻿
-using System;
+﻿using System;
 using System.Globalization;
 using System.IO;
 using tyuiu.cources.programming.interfaces.Sprint5;
-
 
 namespace Tyuiu.RogovichID.Sprint5.Task1.V24.Lib
 {
@@ -31,8 +29,7 @@ namespace Tyuiu.RogovichID.Sprint5.Task1.V24.Lib
                     }
 
                     writer.WriteLine(
-                        x.ToString() + "; " +
-                        result.ToString("F2", CultureInfo.InvariantCulture)
+                        result.ToString("0.##", CultureInfo.GetCultureInfo("ru-RU"))
                     );
                 }
             }

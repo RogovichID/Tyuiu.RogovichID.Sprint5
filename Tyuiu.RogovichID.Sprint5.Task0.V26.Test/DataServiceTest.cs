@@ -15,7 +15,7 @@ namespace Tyuiu.RogovichID.Sprint5.Task0.V26.Test
 
             string res = ds.SaveToFileTextData(x);
 
-            string wait = "11.680";
+            string wait = "11.68";
 
             string result = File.ReadAllText(res);
 

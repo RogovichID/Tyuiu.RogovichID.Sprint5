@@ -11,10 +11,9 @@ namespace Tyuiu.RogovichID.Sprint5.Task7.V24.Lib
             string text = File.ReadAllText(path);
 
             text = Regex.Replace(text, @"[А-Яа-яЁё]+", "слово");
-            string directory = Path.GetDirectoryName(path) ?? Path.GetTempPath();
 
             string resultPath = Path.Combine(
-                directory,
+                Path.GetTempPath(),
                 "OutPutDataFileTask7V24.txt"
             );
 

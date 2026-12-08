@@ -3,7 +3,7 @@ using System.IO;
 using tyuiu.cources.programming.interfaces.Sprint5;
 namespace Tyuiu.RogovichID.Sprint5.Task3.V2.Lib
 {
-    public class DataService
+    public class DataService: ISprint5Task3V2
     {
         public string SaveToFileTextData(int x)
         {

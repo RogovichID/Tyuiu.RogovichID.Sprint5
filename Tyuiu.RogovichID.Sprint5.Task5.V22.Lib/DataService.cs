@@ -4,7 +4,7 @@ using System.IO;
 
 namespace Tyuiu.RogovichID.Sprint5.Task5.V22.Lib
 {
-    public class DataService
+    public class DataService: ISprint5Task5V22
     {
         public double LoadFromDataFile(string path)
         {

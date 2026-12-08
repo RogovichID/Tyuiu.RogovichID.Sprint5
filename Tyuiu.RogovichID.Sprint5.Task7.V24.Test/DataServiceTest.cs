@@ -7,7 +7,7 @@ namespace Tyuiu.RogovichID.Sprint5.Task7.V24.Test
     [TestClass]
     public class DataServiceTest
     {
-        private readonly ISprint5Task7V24 ds = new DataService();
+        DataService ds = new DataService();
 
         [TestMethod]
         public void ValidLoadDataAndSave()

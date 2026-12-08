@@ -21,7 +21,7 @@ namespace Tyuiu.RogovichID.Sprint5.Task0.V26
             Console.WriteLine("* Дано выражение F(x) = 0.7x^3 + 1.52x^2.                                *");
             Console.WriteLine("* Вычислить значение при x = 2.                                          *");
             Console.WriteLine("* Сохранить результат в файл OutPutFileTask0.txt.                        *");
-            Console.WriteLine("* Округлить до трех знаков после запятой.                                *");
+            Console.WriteLine("* Округлить до трех знаков после запятой                                *");
             Console.WriteLine("***************************************************************************");
             Console.WriteLine("* ИСХОДНЫЕ ДАННЫЕ:                                                       *");
             Console.WriteLine("***************************************************************************");

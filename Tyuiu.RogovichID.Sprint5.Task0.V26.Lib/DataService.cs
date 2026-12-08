@@ -10,11 +10,11 @@ namespace Tyuiu.RogovichID.Sprint5.Task0.V26.Lib
         {
             double res = 0.7 * Math.Pow(x, 3) + 1.52 * Math.Pow(x, 2);
 
-            res = Math.Round(res, 2);
+            res = Math.Round(res, 3);
 
             string path = Path.Combine(Path.GetTempPath(), "OutPutFileTask0.txt");
 
-            File.WriteAllText(path, res.ToString("F3", CultureInfo.InvariantCulture));
+            File.WriteAllText(path, res.ToString(CultureInfo.GetCultureInfo("ru-RU")));
 
             return path;
         }

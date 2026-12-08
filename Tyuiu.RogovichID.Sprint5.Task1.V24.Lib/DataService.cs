@@ -1,47 +1,47 @@
 ﻿using System;
-using System.Globalization;
 using System.IO;
-using System.Text;
+using System.Globalization;
+using tyuiu.cources.programming.interfaces.Sprint5;
 
 namespace Tyuiu.RogovichID.Sprint5.Task1.V24.Lib
 {
-    public class DataService
+    public class DataService : ISprint5Task1V24
     {
         public string SaveToFileTextData(int startValue, int stopValue)
         {
-            StringBuilder result = new StringBuilder();
-
-            for (int x = startValue; x <= stopValue; x++)
-            {
-                double denominator = 4 * x - 0.5;
-                double y;
-
-                if (Math.Abs(denominator) < 0.000001)
-                {
-                    y = 0;
-                }
-                else
-                {
-                    y = (3 * Math.Cos(x) / denominator)
-                        + Math.Sin(x) - 5 * Math.Pow(x, 2) - 2;
-                }
-
-                y = Math.Round(y, 2);
-
-                result.AppendLine(
-                    x.ToString() + "\t" +
-                    y.ToString("F2", CultureInfo.GetCultureInfo("ru-RU"))
-                );
-            }
-
             string path = Path.Combine(
                 Path.GetTempPath(),
                 "OutPutFileTask1.txt"
             );
 
-            File.WriteAllText(path, result.ToString());
+            using (StreamWriter writer = new StreamWriter(path))
+            {
+                for (int x = startValue; x <= stopValue; x++)
+                {
+                    double result;
 
-            return result.ToString();
+                    if (4 * x - 0.5 == 0)
+                    {
+                        result = 0;
+                    }
+                    else
+                    {
+                        result = (3 * Math.Cos(x) / (4 * x - 0.5))
+                                 + Math.Sin(x)
+                                 - 5 * Math.Pow(x, 2)
+                                 - 2;
+                    }
+
+                    result = Math.Round(result, 2);
+
+                    writer.WriteLine(
+                        x.ToString() + "\t" +
+                        result.ToString("F2", CultureInfo.InvariantCulture)
+                    );
+                }
+            }
+
+            return path;
         }
     }
 }
